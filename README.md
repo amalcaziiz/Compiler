@@ -1,18 +1,18 @@
 # SimpleLang Mini Compiler & Interactive Web IDE
 
-A Python-based educational compiler that translates programs written in SimpleLang through a complete compilation pipeline:
+A Python-based educational compiler that translates programs written in **SimpleLang** through a complete compilation pipeline:
 
 **Source Code → Lexical Analysis → Parsing → Semantic Analysis → Intermediate Code → Optimization → Assembly Generation**
 
 This project demonstrates core compiler engineering concepts, including language processing, parsing, intermediate representations, optimization techniques, and code generation.
 
+![Web IDE](screenshots/web-ide.png)
+
 ---
 
-## Project Overview
+## Overview
 
-The SimpleLang Mini Compiler is a custom compiler implemented from scratch in Python.
-
-The compiler includes:
+The SimpleLang Mini Compiler is a custom compiler implemented from scratch in Python. It includes:
 
 - A handwritten lexical analyzer
 - A recursive descent parser
@@ -22,102 +22,69 @@ The compiler includes:
 - Three-Address Code (TAC) generation
 - Multi-pass optimization
 - Register-based target code generation
-- Interactive Web IDE for visualizing compiler stages
+- An interactive Web IDE for visualizing compiler stages
 
-The goal of this project is to demonstrate how high-level source code is transformed into lower-level representations through the major phases of a compiler.
+The goal is to show how high-level source code is transformed into lower-level representations through the major phases of a compiler.
 
 ---
 
 ## Features
 
 ### Lexical Analysis
-
 - Converts source code into structured tokens
 - Detects keywords, identifiers, operators, constants, and comments
-- Provides line and column error reporting
+- Reports errors with line and column numbers
 
 ### Syntax Analysis
-
-- Handwritten Recursive Descent Parser
-- Generates an Abstract Syntax Tree (AST)
-- Supports:
-  - Variable declarations
-  - Assignments
-  - Conditional statements
-  - Loops
-  - Nested blocks
+- Handwritten recursive descent parser that generates an Abstract Syntax Tree (AST)
+- Supports variable declarations, assignments, conditional statements, loops, and nested blocks
 
 ### Semantic Analysis
-
-Performs compile-time validation:
-
+Compile-time validation:
 - Variable declaration checking
 - Scope resolution
 - Type compatibility checking
 - Invalid operation detection
 
 ### Intermediate Code Generation
-
 Generates Three-Address Code (TAC).
 
-Example:
-
 Source:
-
 ```
 c = a + b;
 ```
 
 Generated TAC:
-
 ```
 t1 = a + b
 c = t1
 ```
 
 ### Code Optimization
-
-The compiler applies multiple optimization techniques:
-
-- Constant Folding
-- Constant Propagation
-- Algebraic Simplification
-- Copy Propagation
-- Dead Code Elimination
+Five optimization techniques are applied:
+- Constant folding
+- Constant propagation
+- Algebraic simplification
+- Copy propagation
+- Dead code elimination
 
 Example:
 
 Before:
-
 ```
 x = 10 + 5
 ```
 
 After:
-
 ```
 x = 15
 ```
 
 ### Target Code Generation
+Generates register-based, assembly-style instructions (`MOV`, `ADD`, `CMP`, `JE`, and others). Virtual registers manage intermediate computations.
 
-Generates register-based assembly-style instructions:
-
-- MOV
-- ADD
-- CMP
-- JE
-
-The compiler uses virtual registers to manage intermediate computations.
-
----
-
-## Interactive Web IDE
-
-The project includes a browser-based IDE for visualizing each compiler phase.
-
-The Web IDE allows users to:
-
+### Interactive Web IDE
+A browser-based IDE for visualizing each compiler phase. It lets you:
 - Write SimpleLang programs
 - Compile source code
 - View generated tokens
@@ -132,49 +99,38 @@ The Web IDE allows users to:
 ## Compiler Architecture
 
 ```
-                SimpleLang Source Code
-                         |
-                         v
-              Lexical Analysis
-                         |
-                         v
-              Syntax Analysis
-                         |
-                         v
-              Semantic Analysis
-                         |
-                         v
-              Three-Address Code
-                         |
-                         v
-              Code Optimization
-                         |
-                         v
-              Target Code Generation
-                         |
-                         v
-              Assembly Output
+        SimpleLang Source Code
+                  |
+                  v
+          Lexical Analysis
+                  |
+                  v
+           Syntax Analysis
+                  |
+                  v
+          Semantic Analysis
+                  |
+                  v
+        Three-Address Code (TAC)
+                  |
+                  v
+          Code Optimization
+                  |
+                  v
+       Target Code Generation
+                  |
+                  v
+           Assembly Output
 ```
 
 ---
 
 ## Tech Stack
 
-Languages:
-
-- Python
-- HTML
-- CSS
-- JavaScript
-
-Compiler Concepts:
-
-- Recursive Descent Parsing
-- Abstract Syntax Trees
-- Symbol Tables
-- Intermediate Representation
-- Optimization Algorithms
-- Register Allocation
+| Area | Tools |
+|---|---|
+| Languages | Python, HTML, CSS, JavaScript |
+| Compiler concepts | Recursive descent parsing, abstract syntax trees, symbol tables, intermediate representation, optimization algorithms, register allocation |
 
 ---
 
@@ -182,7 +138,6 @@ Compiler Concepts:
 
 ```
 mini-compiler/
-
 ├── compiler/
 │   ├── lexer.py
 │   ├── parser.py
@@ -191,20 +146,16 @@ mini-compiler/
 │   ├── tac_generator.py
 │   ├── optimizer.py
 │   └── codegen.py
-│
 ├── web/
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
-│
 ├── samples/
 │   ├── valid_program.txt
 │   ├── syntax_error.txt
 │   └── semantic_error.txt
-│
 ├── docs/
 │   └── user_manual.md
-│
 ├── main.py
 ├── server.py
 ├── test_compiler.py
@@ -215,33 +166,17 @@ mini-compiler/
 
 ## Getting Started
 
-### Requirements
+**Requirements:** Python 3.8 or higher. No external dependencies.
 
-- Python 3.8 or higher
-
-No external dependencies are required.
-
----
-
-## Run the Web IDE
-
-Start the server:
+### Run the Web IDE
 
 ```bash
 python server.py
 ```
 
-Open:
+Then open http://localhost:8000
 
-```
-http://localhost:8000
-```
-
----
-
-## Run the CLI Compiler
-
-Compile a sample program:
+### Run the CLI compiler
 
 ```bash
 python main.py samples/valid_program.txt
@@ -251,17 +186,7 @@ python main.py samples/valid_program.txt
 
 ## Testing
 
-The project includes automated tests covering:
-
-- Lexer functionality
-- Parser behavior
-- Symbol table operations
-- Semantic validation
-- TAC generation
-- Optimization passes
-- Code generation
-
-Run:
+Automated tests cover the lexer, parser, symbol table, semantic validation, TAC generation, optimization passes, and code generation.
 
 ```bash
 python test_compiler.py
@@ -271,24 +196,17 @@ python test_compiler.py
 
 ## Documentation
 
-Detailed technical documentation is available in:
-
-```
-docs/user_manual.md
-```
-
-The documentation includes:
-
-- Language grammar
-- Compiler architecture
-- Compilation phases
-- Optimization details
-- Implementation explanations
+Detailed technical documentation is in [`docs/user_manual.md`](docs/user_manual.md), including the language grammar, compiler architecture, compilation phases, optimization details, and implementation explanations.
 
 ---
 
 ## Project Purpose
 
-This project demonstrates the fundamentals of compiler construction by implementing a complete compilation pipeline from source code to generated output.
+This project demonstrates the fundamentals of compiler construction by implementing a complete pipeline from source code to generated output. It was developed to explore programming language design, compiler architecture, and software engineering principles.
 
-It was developed to explore programming language design, compiler architecture, and software engineering principles.
+---
+
+## Author
+
+**Amal Bashir Abdi**
+GitHub: [@amalcaziiz](https://github.com/amalcaziiz)
