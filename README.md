@@ -6,8 +6,6 @@ A Python-based educational compiler that translates programs written in **Simple
 
 This project demonstrates core compiler engineering concepts, including language processing, parsing, intermediate representations, optimization techniques, and code generation.
 
-![Web IDE](screenshots/web-ide.png)
-
 ---
 
 ## Overview
