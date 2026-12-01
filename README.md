@@ -166,21 +166,22 @@ mini-compiler/
 
 **Requirements:** Python 3.8 or higher. No external dependencies.
 
-### Run the Web IDE
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/amalcaziiz/Compiler.git
+   cd Compiler
+   ```
 
-```bash
-python server.py
-```
+2. **Run the Web IDE**
+   ```bash
+   python server.py
+   ```
+   Then open http://localhost:8000
 
-Then open http://localhost:8000
-
-### Run the CLI compiler
-
-```bash
-python main.py samples/valid_program.txt
-```
-
----
+3. **Or run the CLI compiler**
+   ```bash
+   python main.py samples/valid_program.txt
+   ```
 
 ## Testing
 
